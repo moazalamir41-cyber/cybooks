@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>t</title></head><body>
+<iframe id="f" src="/index.html" style="width:1200px;height:900px;border:0"></iframe>
+<pre id="out">PENDING</pre>
+<script>
+var f=document.getElementById('f'), out=document.getElementById('out');
+setTimeout(function(){
+  var w=f.contentWindow, d=f.contentDocument;
+  w.location.hash='#admin';
+  setTimeout(function(){
+    var inp=d.getElementById('ac'), form=d.getElementById('af');
+    var steps=[];
+    steps.push('form:'+!!form+' input:'+!!inp);
+    if(inp&&form){ inp.value='CY2026MOAZ'; form.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+      setTimeout(function(){
+        var html=d.body.innerHTML;
+        steps.push('after:'+(html.indexOf('alog')>-1?'ADMIN_PANEL':'NOT_ADMIN'));
+        steps.push('stored:'+w.localStorage.getItem('cybooks_admin'));
+        out.textContent=steps.join(' | ');
+      },700);
+    } else { out.textContent=steps.join(' | '); }
+  },700);
+},1200);
+</script></body></html>
